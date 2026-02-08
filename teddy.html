@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8" />
+<title>Teddy Day Game 🧸</title>
+
+<style>
+  body {
+    margin: 0;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #ffd6e8, #ffeef7);
+    text-align: center;
+  }
+
+  h1 {
+    color: #ff4d88;
+    margin-top: 10px;
+  }
+
+  #score {
+    font-size: 20px;
+    margin-bottom: 10px;
+  }
+
+  /* 🔥 Bigger click area */
+  .teddy {
+    position: absolute;
+    width: 80px;
+    height: 80px;
+    font-size: 55px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  #endScreen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 214, 232, 0.95);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    font-size: 22px;
+    padding: 20px;
+  }
+
+  button {
+    padding: 12px 22px;
+    border: none;
+    background: #ff4d88;
+    color: white;
+    border-radius: 12px;
+    font-size: 16px;
+  }
+</style>
+</head>
+
+<body>
+
+<h1>Catch the Teddies 🧸</h1>
+<div id="score">Hugs Collected: 0</div>
+
+<div id="endScreen">
+  <div id="finalText"></div>
+  <button onclick="restart()">Play Again 💕</button>
+</div>
+
+<script>
+let score = 0;
+let gameTime = 20;
+let gameRunning = true;
+
+const scoreText = document.getElementById("score");
+const endScreen = document.getElementById("endScreen");
+const finalText = document.getElementById("finalText");
+
+function createTeddy() {
+  if (!gameRunning) return;
+
+  const teddy = document.createElement("div");
+  teddy.innerHTML = "🧸";
+  teddy.className = "teddy";
+
+  teddy.style.left = Math.random() * (window.innerWidth - 80) + "px";
+  teddy.style.top = "-80px";
+
+  document.body.appendChild(teddy);
+
+  let speed = 2.5; // 🔥 slower fall
+
+  let fall = setInterval(() => {
+    teddy.style.top = teddy.offsetTop + speed + "px";
+
+    if (teddy.offsetTop > window.innerHeight) {
+      teddy.remove();
+      clearInterval(fall);
+    }
+  }, 16);
+
+  // 🔥 both click + touch for phones
+  function catchTeddy() {
+    score++;
+    scoreText.innerText = "Hugs Collected: " + score;
+    teddy.remove();
+    clearInterval(fall);
+  }
+
+  teddy.addEventListener("click", catchTeddy);
+  teddy.addEventListener("touchstart", catchTeddy);
+}
+
+const teddyInterval = setInterval(createTeddy, 800);
+
+setTimeout(() => {
+  gameRunning = false;
+  clearInterval(teddyInterval);
+
+  endScreen.style.display = "flex";
+  finalText.innerHTML =
+    "You collected <b>" + score + "</b> hugs 🧸💗<br><br>" +
+    "Each one is a hug from me.<br>" +
+    "Happy Teddy Day Bestie ✨";
+}, gameTime * 1000);
+
+function restart() {
+  location.reload();
+}
+</script>
+
+</body>
+</html>
